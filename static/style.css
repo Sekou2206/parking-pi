@@ -1,0 +1,333 @@
+:root {
+  --asphalt: #131416;
+  --asphalt-2: #1a1c1f;
+  --line: #2a2d31;
+  --paint: #f2efe6;
+  --muted: #8d918f;
+  --amber: #ffb21a;
+  --free: #3ecc5e;
+  --taken: #ef4d4d;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  background: var(--asphalt);
+  color: var(--paint);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(90deg, var(--amber) 0 18px, var(--asphalt) 18px 36px) bottom / 100% 3px no-repeat,
+    var(--asphalt);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #1f5fd6;
+  color: #fff;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-weight: 600; letter-spacing: 0.02em; }
+.brand-text small { color: var(--muted); font-size: 12px; }
+
+.modes {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--asphalt-2);
+}
+
+.modes button {
+  border: 0;
+  background: none;
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.modes button.on { background: var(--paint); color: var(--asphalt); }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dot.ok { background: var(--free); box-shadow: 0 0 0 4px rgba(62, 204, 94, 0.15); }
+.dot.ko { background: var(--taken); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0b0c0d;
+  border: 1px solid var(--line);
+  min-height: 240px;
+  user-select: none;
+}
+
+.frame img { display: block; max-width: 100%; max-height: calc(100vh - 170px); min-width: 320px; width: auto; height: auto; }
+
+.frame svg, .labels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.frame.editing { cursor: crosshair; }
+
+.spot-poly {
+  fill: rgba(31, 95, 214, 0.22);
+  stroke: #6fa1ff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.spot-poly.selected { fill: rgba(255, 178, 26, 0.3); stroke: var(--amber); stroke-width: 3; }
+
+.draft-line {
+  fill: rgba(255, 178, 26, 0.18);
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--asphalt);
+}
+
+.plate {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(19, 20, 22, 0.85);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--taken);
+  color: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.tag.algo { background: var(--paint); color: var(--asphalt); }
+.tag.edit { background: var(--amber); color: var(--asphalt); }
+
+.notice {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(239, 77, 77, 0.92);
+  color: #fff;
+  font-size: 13px;
+}
+
+.meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.meta b { color: var(--paint); font-weight: 500; }
+
+.side { display: flex; flex-direction: column; gap: 18px; }
+
+.sign {
+  padding: 22px 24px 24px;
+  border-radius: var(--radius);
+  background: #0d0e0f;
+  border: 1px solid var(--line);
+}
+
+.sign-label {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.sign-count {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  font-size: 132px;
+  line-height: 0.95;
+  color: var(--amber);
+  text-shadow: 0 0 28px rgba(255, 178, 26, 0.25);
+  font-variant-numeric: tabular-nums;
+}
+
+.sign-count.full { color: var(--taken); text-shadow: 0 0 28px rgba(239, 77, 77, 0.25); }
+
+.sign-sub { color: var(--muted); }
+.sign-sub b { color: var(--paint); font-weight: 600; }
+
+.gauge {
+  height: 8px;
+  margin-top: 14px;
+  border-radius: 4px;
+  background: var(--free);
+  overflow: hidden;
+}
+
+.gauge span { display: block; height: 100%; width: 0; background: var(--taken); transition: width 0.4s ease; }
+
+.panel {
+  padding: 18px 20px 20px;
+  border-radius: var(--radius);
+  background: var(--asphalt-2);
+  border: 1px solid var(--line);
+}
+
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+
+.panel h2 { margin: 0; font-size: 15px; font-weight: 600; }
+
+.legend, .count { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-left: 6px; }
+.sw.free { background: var(--free); }
+.sw.taken { background: var(--taken); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+
+.tile {
+  padding: 8px 6px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  text-align: center;
+  background: rgba(62, 204, 94, 0.12);
+  border-color: rgba(62, 204, 94, 0.45);
+}
+
+.tile.taken { background: rgba(239, 77, 77, 0.12); border-color: rgba(239, 77, 77, 0.5); }
+
+.tile b {
+  display: block;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.tile small { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); }
+
+.empty { margin: 0; color: var(--muted); font-size: 14px; }
+
+.steps { margin: 0 0 16px; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.steps li { margin-bottom: 2px; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.actions button, .save {
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #222529;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.actions button:hover { border-color: #3c4046; }
+
+.actions .primary { grid-column: span 2; background: var(--amber); color: var(--asphalt); border-color: var(--amber); }
+.actions .danger { color: #ff8a8a; }
+
+.hint {
+  min-height: 22px;
+  margin: 12px 0 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--amber);
+}
+
+.field { display: block; margin-top: 14px; }
+.field span { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; }
+.field output { font-family: "IBM Plex Mono", monospace; color: var(--amber); }
+.field input { width: 100%; margin: 8px 0 4px; accent-color: var(--amber); }
+.field small { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+.save {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  background: var(--paint);
+  color: var(--asphalt);
+  border-color: var(--paint);
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; padding: 16px; }
+  .bar { flex-wrap: wrap; padding: 12px 16px; }
+  .sign-count { font-size: 96px; }
+}
